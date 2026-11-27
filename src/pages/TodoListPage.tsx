@@ -11,7 +11,7 @@ import { useTodos } from '../hooks/useTodos';
 type Filter = 'all' | 'active' | 'done';
 
 export function TodoListPage() {
-  const { todos, status, error, refetch, toggleDone, actionError } = useTodos();
+  const { todos, status, error, refetch, toggleDone, actionError, pendingIds } = useTodos();
   const flash = useFlash();
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
@@ -74,7 +74,7 @@ export function TodoListPage() {
         {filtered.length === 0 ? (
           <EmptyState message="조건에 맞는 할 일이 없습니다." />
         ) : (
-          <TodoList todos={filtered} onToggle={toggleDone} />
+          <TodoList todos={filtered} onToggle={toggleDone} pendingIds={pendingIds} />
         )}
       </AsyncContent>
     </section>

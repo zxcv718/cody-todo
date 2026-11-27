@@ -9,6 +9,7 @@ export function useTodos() {
   const [status, setStatus] = useState<Status>('loading');
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null); // 토글 실패
+  const [pendingIds, setPendingIds] = useState<ReadonlySet<number>>(new Set()); // 토글 요청 중인 id
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
@@ -40,13 +41,20 @@ export function useTodos() {
   // 함수 참조가 절대 바뀌지 않는다 → React.memo(TodoCard)가 실제로 리렌더를 건너뛴다.
   const toggleDone = useCallback(async (todo: Todo) => {
     setActionError(null);
+    setPendingIds((prev) => new Set(prev).add(todo.id)); // 응답 전 재클릭 방지
     try {
       const updated = await updateTodo(todo.id, { is_done: !todo.is_done });
       setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
     } catch (e) {
       setActionError(toMessage(e));
+    } finally {
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(todo.id);
+        return next;
+      });
     }
   }, []);
 
-  return { todos, status, error, refetch, toggleDone, actionError };
+  return { todos, status, error, refetch, toggleDone, actionError, pendingIds };
 }

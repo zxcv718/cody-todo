@@ -23,8 +23,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       user: session?.user ?? null,
       loading,
+      // 'local': 이 기기 세션을 먼저 지운다 → 오프라인이어도 로그아웃이 확실히 된다.
+      // (기본값 'global'은 서버 요청이 실패하면 로컬 세션도 남겨 둔 채 조용히 실패함)
       signOut: async () => {
-        await supabase.auth.signOut();
+        await supabase.auth.signOut({ scope: 'local' });
       },
     }),
     [session, loading],

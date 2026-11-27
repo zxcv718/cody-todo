@@ -8,9 +8,10 @@ interface Props {
   todo: Todo;
   onToggle?: (todo: Todo) => void; // 없으면 체크박스 숨김 (폼 미리보기)
   linkTo?: string; // 없으면 제목이 링크가 아님 (상세/미리보기)
+  toggling?: boolean; // 완료 상태 저장 중이면 체크박스 잠금
 }
 
-function TodoCardBase({ todo, onToggle, linkTo }: Props) {
+function TodoCardBase({ todo, onToggle, linkTo, toggling = false }: Props) {
   const overdue = !todo.is_done && todo.due_date !== null && todo.due_date < todayString();
 
   return (
@@ -20,6 +21,8 @@ function TodoCardBase({ todo, onToggle, linkTo }: Props) {
           type="checkbox"
           className="todo-check"
           checked={todo.is_done}
+          disabled={toggling}
+          aria-busy={toggling}
           onChange={() => onToggle(todo)}
           aria-label={`${todo.title} 완료 표시`}
         />
