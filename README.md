@@ -2,7 +2,8 @@
 
 React로 만든 할 일 관리 SPA입니다. 할 일을 등록·조회·수정·삭제하고, 우선순위와 마감일로 정리하며, 로그인한 사용자 본인의 데이터만 다룹니다.
 
-- **배포 URL**: _(배포 후 기입)_
+- **배포 URL**: https://cody-todo.vercel.app
+- **GitHub**: https://github.com/zxcv718/cody-todo
 - **테스트 계정**: `e2e-test@example.com` / `test1234!` (회원가입도 바로 가능)
 
 ## 기술 스택

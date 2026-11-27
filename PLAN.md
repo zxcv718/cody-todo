@@ -394,6 +394,9 @@ export function useAuth() {
 4. Project Settings → API에서 `Project URL`, `anon`(또는 `publishable`) key 복사
 5. GitHub에 빈 레포 생성 (public)
 
+> ✅ 2026-11-27 Phase 1~11 완료 — https://cody-todo.vercel.app (GitHub: zxcv718/cody-todo). 로컬·배포 양쪽에서 CRUD/인증/RLS/에러·빈·로딩/404/딥링크 브라우저 검증.
+> 남은 것: Phase 9의 React Profiler 스크린샷(수동), Phase 12 평가 대비 문서.
+
 ### Phase 1. 프로젝트 골격
 - 현재 폴더에 과제 md와 `.omc/`가 있어 `create-vite`가 "비어있지 않음" 경고를 낸다 → **"Ignore files and continue" 선택** (⚠️ "Remove existing files" 선택 시 과제 md 삭제됨)
   ```bash
