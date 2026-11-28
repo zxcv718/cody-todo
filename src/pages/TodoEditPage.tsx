@@ -13,7 +13,7 @@ export function TodoEditPage() {
   async function handleSubmit(values: TodoInput) {
     if (!todo) return;
     await updateTodo(todo.id, values);
-    navigate(`/todos/${todo.id}`, { state: { flash: '변경 사항을 저장했습니다.' } });
+    navigate(`/todos/${todo.id}`, { replace: true, state: { flash: '변경 사항을 저장했습니다.' } });
   }
 
   return (

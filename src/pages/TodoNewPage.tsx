@@ -9,7 +9,7 @@ export function TodoNewPage() {
   // 실패하면 throw가 그대로 TodoForm까지 올라가 폼 상단에 표시된다
   async function handleSubmit(values: TodoInput) {
     const created = await createTodo(values);
-    navigate(`/todos/${created.id}`, { state: { flash: '할 일을 등록했습니다.' } });
+    navigate(`/todos/${created.id}`, { replace: true, state: { flash: '할 일을 등록했습니다.' } });
   }
 
   return (

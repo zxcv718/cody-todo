@@ -23,7 +23,8 @@ export function TodoDetailPage() {
     setDeleteError(null);
     try {
       await deleteTodo(todo.id);
-      navigate('/todos', { state: { flash: '할 일을 삭제했습니다.' } });
+      // replace: 삭제된 상세 페이지를 기록에서 지워 뒤로가기로 돌아가지 않게 한다
+      navigate('/todos', { replace: true, state: { flash: '할 일을 삭제했습니다.' } });
     } catch (e) {
       setDeleteError(toMessage(e));
       setDeleting(false);
