@@ -64,7 +64,7 @@ src/
 └─ lib/         React와 무관한 코드 (API 호출, 검증, 타입)
 ```
 
-- 재사용 컴포넌트 15개: `Button`, `FormField`, `Alert`, `Loading`, `ErrorState`, `EmptyState`, `AsyncContent`, `FilterTabs`, `PriorityBadge`, `TodoCard`, `TodoList`, `TodoForm`, `Header`, `Layout`, `ProtectedRoute`
+- 재사용 컴포넌트 12개 (prop에 따라 표시·동작이 달라짐): `Button`, `FormField`, `Alert`, `Loading`, `ErrorState`, `EmptyState`, `AsyncContent`, `FilterTabs`, `PriorityBadge`, `TodoCard`, `TodoList`, `TodoForm` · 레이아웃·라우팅용 3개 (prop 없음): `Header`, `Layout`, `ProtectedRoute`
 - 로딩·에러·빈 상태는 모든 페이지가 `AsyncContent` 하나로 처리합니다.
 
 ## 보너스 구현
